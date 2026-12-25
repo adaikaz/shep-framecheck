@@ -3,7 +3,34 @@
 Check a local recording for gaps in its frame timestamps. Useful when testing
 a fixed-rate recorder or comparing a video before and after transcoding.
 
-## Quick start
+## Desktop and batch mode
+
+Download the [latest release](https://github.com/adaikaz/shep-framecheck/releases/latest)
+and extract the source archive. Install Python 3.10+ and FFmpeg with ffprobe on
+PATH. The desktop also needs Tkinter. On Ubuntu install python3-tk and ffmpeg.
+Open a terminal in the extracted directory.
+
+```sh
+python3 studio.py
+```
+
+Set the expected FPS, click **Select & scan** and select one or more local
+recordings with the same target rate. Select a result to see up to 20 gaps.
+Bar height represents estimated missing frames. Labels show seconds after
+the start timestamp origin or gap numbers when space is limited.
+Export JSON saves all file summaries, including filenames, for local review.
+
+For unattended checks, pass files on the command line. No display is required.
+
+```sh
+python3 studio.py --fps 25 first.mp4 second.mkv > batch.json
+```
+
+Each input produces one row in order. An unreadable file produces an Error
+row and processing continues. Exit status is the highest severity in the
+batch (OK 0, Review 1, Error 2). Check filenames before sharing reports.
+
+## Single-file CLI
 
 Install Python 3.10+ and FFmpeg with ffprobe available on PATH.
 No Python packages or network services are required.
@@ -43,6 +70,14 @@ A recorder can also conceal losses by repeating frames or rewriting timestamps.
 This tool cannot measure playback drops, infer the cause of a gap, or detect
 losses before the first timestamp or after the last. Inspect ffprobe errors
 on stderr separately. Scanning decodes the video and can take time.
+
+## Pilot feedback
+
+[Open an issue](https://github.com/adaikaz/shep-framecheck/issues/new)
+if a recording gives unexpected results. Include OS, Python and ffprobe
+versions, codec, target FPS, expected vs observed gap counts and whether
+you used the desktop or CLI. A synthetic example is ideal. Do not upload
+private recordings, credentials or identifiable data.
 
 ## Contributing
 
