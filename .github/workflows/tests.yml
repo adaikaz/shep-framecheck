@@ -1,0 +1,18 @@
+name: FrameCheck tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install media and desktop test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-tk xvfb xauth
+      - name: Run unit, video and desktop tests
+        run: xvfb-run -a /usr/bin/python3 -m unittest -v
